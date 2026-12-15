@@ -3,9 +3,9 @@ using UnityEngine.XR.ARFoundation;
 using UnityEngine.XR.ARSubsystems;
 public class PrefabCreator : MonoBehaviour
 {
-    [SerializeField] private GameObject dragonPrefab;
+    [SerializeField] private GameObject Prefab;
     [SerializeField] private Vector3 prefabOffset;
-    private GameObject dragon;
+    private GameObject plate;
     private ARTrackedImageManager aRTrackedImageManager;
     private void OnEnable()
     {
@@ -24,9 +24,9 @@ public class PrefabCreator : MonoBehaviour
         foreach (ARTrackedImage image in obj.added)
         {
             Debug.Log("Tracked image detected: " + image.referenceImage.name);
-            dragon = Instantiate(dragonPrefab, image.transform);
-            dragon.transform.position += prefabOffset;
-            Debug.Log("Dragon created!");
+            plate = Instantiate(Prefab, image.transform);
+            plate.transform.position += prefabOffset;
+            Debug.Log("Your plate has been placed down. Get stacking!");
         }
     }
 }

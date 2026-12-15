@@ -703,7 +703,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 64276a7ec06b4ac4fbce8e65de7271a6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PrefabCreator
-  dragonPrefab: {fileID: 196076, guid: 20a769104331d8b48ac7d1ea0d49cdf3, type: 3}
+  Prefab: {fileID: 919132149155446097, guid: 48c91670329205b48a88075f9b59bbde, type: 3}
   prefabOffset: {x: 0, y: 0, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
