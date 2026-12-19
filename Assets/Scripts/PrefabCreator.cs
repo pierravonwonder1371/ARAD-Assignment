@@ -24,6 +24,7 @@ public class PrefabCreator : MonoBehaviour
             aRTrackedImageManager.trackablesChanged.AddListener(OnImageChanged);
         }
     }
+
     private void OnDisable()
     {
         if (aRTrackedImageManager != null)
@@ -81,7 +82,7 @@ public class PrefabCreator : MonoBehaviour
         Destroy(donut);
         SpawnDonuts();
     }
-
+    
     private void OnImageChanged(ARTrackablesChangedEventArgs<ARTrackedImage> obj)
     {
         foreach (ARTrackedImage image in obj.added)

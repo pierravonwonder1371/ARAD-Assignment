@@ -2107,7 +2107,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PrefabCreator
   platePrefab: {fileID: 1147503145530807034, guid: 63d8565d5d559204fb76f989ea74a867, type: 3}
-  prefabOffset: {x: 0, y: 0, z: 0}
+  prefabOffset: {x: 0, y: -0.25, z: 0}
   prefabRotation: {x: 0, y: 0, z: 0}
   gameManager: {fileID: 965745079}
   donutPrefabs:
