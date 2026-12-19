@@ -371,7 +371,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 205, y: 410}
+  m_AnchoredPosition: {x: 205, y: 386}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &197602513
@@ -865,7 +865,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -22, y: 104}
+  m_AnchoredPosition: {x: -22, y: 185}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &428053083
@@ -889,6 +889,14 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_text: 'Welcome to the Donut Stacking Game!
+
+
+    No Topping = 1 point
+
+    Choco Topping = 2 points
+
+    Rainbow Topping = 5 points
+
 
     To start, point your device at Donut Girl to spawn the donuts!'
   m_isRightToLeft: 0
@@ -917,8 +925,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 20
-  m_fontSizeBase: 20
+  m_fontSize: 18
+  m_fontSizeBase: 18
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -1324,10 +1332,13 @@ MonoBehaviour:
   prefabCreator: {fileID: 1828769799}
   gameManager: {fileID: 965745079}
   stackHeight: 0.14
-  instructionsPanel: {fileID: 0}
   animationDuration: 0.35
   audioSource: {fileID: 926642436}
   stackSound: {fileID: 8300000, guid: 9d0113dd16699ce4ea3c58dd422fdc1f, type: 3}
+  floatingScorePrefab: {fileID: 9030307729362851806, guid: 64430efd8ef0e8c40b6e4180eb820c8f, type: 3}
+  canvasRect: {fileID: 1361738452}
+  fadeDuration: 1
+  floatHeight: 50
 --- !u!4 &926642435
 Transform:
   m_ObjectHideFlags: 0
@@ -1484,7 +1495,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 918002038d3d2ea41af841c3315ae065, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  timeLimit: 60
+  timeLimit: 30
   timerText: {fileID: 1040885291}
   scoreText: {fileID: 197602513}
   gameOver: {fileID: 209542616}
@@ -1555,7 +1566,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -254, y: 410}
+  m_AnchoredPosition: {x: -254, y: 386}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1040885291
@@ -1744,7 +1755,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
   m_ReferenceResolution: {x: 800, y: 600}
@@ -2098,7 +2109,6 @@ MonoBehaviour:
   platePrefab: {fileID: 1147503145530807034, guid: 63d8565d5d559204fb76f989ea74a867, type: 3}
   prefabOffset: {x: 0, y: 0, z: 0}
   prefabRotation: {x: 0, y: 0, z: 0}
-  instructionsPanel: {fileID: 0}
   gameManager: {fileID: 965745079}
   donutPrefabs:
   - {fileID: 6402747371015368484, guid: 546573d19f7255943914fc9c140b31a5, type: 3}
@@ -2148,7 +2158,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -27, y: -108}
+  m_AnchoredPosition: {x: -27, y: -193}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1850629331
@@ -2361,7 +2371,7 @@ RectTransform:
   m_GameObject: {fileID: 1959160177}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 2.083306, y: 3.750204, z: 1.5833}
+  m_LocalScale: {x: 2.4467695, y: 5.230035, z: 1.5833}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2037130166}

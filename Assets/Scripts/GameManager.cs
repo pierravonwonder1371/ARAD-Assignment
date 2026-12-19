@@ -60,6 +60,24 @@ public class GameManager : MonoBehaviour
         UpdateUI();
     }
 
+    public int GetPoints(string donutTag)
+    {
+        switch (donutTag)
+        {
+            case "Regular":
+                return 1;
+
+            case "Choco":
+                return 2;
+
+            case "Rainbow":
+                return 5;
+
+            default:
+                return 0;
+        }
+    }
+
     public void AddPoint(string donutTag)
     {
         if (!IsGameActive)

@@ -1,6 +1,7 @@
+using System.Collections;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using System.Collections;
 
 public class DonutInteraction : MonoBehaviour
 {
@@ -8,18 +9,18 @@ public class DonutInteraction : MonoBehaviour
     [SerializeField] private PrefabCreator prefabCreator;
     [SerializeField] private GameManager gameManager;
     [SerializeField] private float stackHeight = 0.14f;
-    [SerializeField] private GameObject instructionsPanel;
     [SerializeField] private float animationDuration = 0.35f;
     [SerializeField] private AudioSource audioSource;
     [SerializeField] private AudioClip stackSound;
+    [SerializeField] private GameObject floatingScorePrefab;
+    [SerializeField] private RectTransform canvasRect;
+    [SerializeField] private float fadeDuration = 1f;
+    [SerializeField] private float floatHeight = 50f;
 
     private int donutsStacked = 0;
 
     private void Update()
     {
-        if (instructionsPanel != null && instructionsPanel.activeInHierarchy)
-            return;
-
         if (gameManager == null || !gameManager.IsGameActive)
             return;
 
@@ -79,6 +80,59 @@ public class DonutInteraction : MonoBehaviour
         donut.localPosition = targetPosition;
     }
 
+    private IEnumerator ShowFloatingScore(GameObject donut, int points)
+    {
+        GameObject scoreObject = Instantiate(
+            floatingScorePrefab,
+            canvasRect
+        );
+
+        RectTransform scoreRect = scoreObject.GetComponent<RectTransform>();
+
+        TMP_Text scoreText = scoreObject.GetComponentInChildren<TMP_Text>();
+        CanvasGroup canvasGroup = scoreObject.GetComponent<CanvasGroup>();
+
+        scoreText.text = "+" + points;
+
+        Vector2 screenPosition = RectTransformUtility.WorldToScreenPoint(
+            arCamera,
+            donut.transform.position
+        );
+
+        RectTransformUtility.ScreenPointToLocalPointInRectangle(
+            canvasRect,
+            screenPosition,
+            null,
+            out Vector2 localPosition
+        );
+
+        scoreRect.anchoredPosition = localPosition;
+
+        Vector2 startPosition = localPosition;
+        Vector2 targetPosition = startPosition + Vector2.up * floatHeight;
+
+        float elapsedTime = 0f;
+
+        while (elapsedTime < fadeDuration)
+        {
+            elapsedTime += Time.deltaTime;
+
+            float t = elapsedTime / fadeDuration;
+
+            scoreRect.anchoredPosition = Vector2.Lerp(
+                startPosition,
+                targetPosition,
+                t
+            );
+
+            canvasGroup.alpha = 1f - t;
+
+            yield return null;
+        }
+
+        Destroy(scoreObject);
+    }
+
     private void StackDonut(GameObject donut)
     {
         if (!gameManager.IsGameActive)
@@ -106,7 +160,9 @@ public class DonutInteraction : MonoBehaviour
         }
 
         donutsStacked++;
+        int points = GameManager.Instance.GetPoints(donutTag);
         GameManager.Instance.AddPoint(donutTag);
+        StartCoroutine(ShowFloatingScore(donut, points));
         Debug.Log("Donut stacked! Total: " + donutsStacked);
     }
 }

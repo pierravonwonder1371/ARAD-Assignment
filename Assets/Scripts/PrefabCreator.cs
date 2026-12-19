@@ -6,24 +6,21 @@ public class PrefabCreator : MonoBehaviour
     [SerializeField] private GameObject platePrefab;
     [SerializeField] private Vector3 prefabOffset;
     [SerializeField] private Vector3 prefabRotation;
-    [SerializeField] private GameObject instructionsPanel;
-
-    private GameObject plate;
-    private ARTrackedImageManager aRTrackedImageManager;
-    public Transform PlateTransform => plate != null ? plate.transform : null;
-
     [SerializeField] private GameManager gameManager;
     [SerializeField] private GameObject[] donutPrefabs;
     [SerializeField] private int totalDonuts = 10;
 
+    private GameObject plate;
     private List<GameObject> donuts = new List<GameObject>();
+    private ARTrackedImageManager aRTrackedImageManager;
+    public Transform PlateTransform => plate != null ? plate.transform : null;
 
     private void OnEnable()
     {
         aRTrackedImageManager = gameObject.GetComponent<ARTrackedImageManager>();
         if (aRTrackedImageManager != null)
         {
-            aRTrackedImageManager.enabled = false;
+            aRTrackedImageManager.enabled = true;
             aRTrackedImageManager.trackablesChanged.AddListener(OnImageChanged);
         }
     }
@@ -32,27 +29,6 @@ public class PrefabCreator : MonoBehaviour
         if (aRTrackedImageManager != null)
         {
             aRTrackedImageManager.trackablesChanged.RemoveListener(OnImageChanged);
-        }
-    }
-
-    private void Update()
-    {
-        if (instructionsPanel != null &&
-            instructionsPanel.activeInHierarchy)
-        {
-            if (aRTrackedImageManager != null &&
-                aRTrackedImageManager.enabled)
-            {
-                aRTrackedImageManager.enabled = false;
-            }
-        }
-        else
-        {
-            if (aRTrackedImageManager != null &&
-                !aRTrackedImageManager.enabled)
-            {
-                aRTrackedImageManager.enabled = true;
-            }
         }
     }
 
