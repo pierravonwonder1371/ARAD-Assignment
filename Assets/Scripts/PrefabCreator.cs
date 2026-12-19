@@ -1,6 +1,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.XR.ARFoundation;
+
+//Script writing assisted by ChatGPT.
+//ChatGPT was asked to refine certain aspects of the script,
+//this was done for debugging the plate and donuts spawning in (sometimes they would not show up, or they would show up in the wrong orientation).
 public class PrefabCreator : MonoBehaviour
 {
     [SerializeField] private GameObject platePrefab;
@@ -42,6 +46,8 @@ public class PrefabCreator : MonoBehaviour
         }
     }
 
+    //Donuts are spawned at random locations and are rotated randomly.
+    //The prefab used is randomly chosen from a predetermined list.
     private void SpawnDonut()
     {
         float radius = 3.0f;
@@ -73,6 +79,7 @@ public class PrefabCreator : MonoBehaviour
         donuts.Add(donut);
     }
 
+    //For every donut that is collected, a copy is made to place on the plate, while the original is removed.
     public void RemoveDonut(GameObject donut)
     {
         if (donut == null)
@@ -83,6 +90,8 @@ public class PrefabCreator : MonoBehaviour
         SpawnDonuts();
     }
     
+    //When the tracked image (Donut Girl) is detected, the donut plate and donuts are spawned in.
+    //This also triggers StartGame() in GameManager, and the game will start tracking the values for time and score.
     private void OnImageChanged(ARTrackablesChangedEventArgs<ARTrackedImage> obj)
     {
         foreach (ARTrackedImage image in obj.added)

@@ -1,6 +1,9 @@
 using UnityEngine;
 using TMPro;
 
+//Script writing assisted by ChatGPT.
+//ChatGPT was asked to refine certain aspects of the script,
+//this was done for the making of PointsEarned (the floating text that tells you how many points you got).
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance;
@@ -12,14 +15,15 @@ public class GameManager : MonoBehaviour
 
     private float timeRemaining;
     private int score = 0;
-
     public bool IsGameActive { get; private set; }
 
+    //The scene is initialized on start.
     private void Awake()
     {
         Instance = this;
     }
 
+    //All variables are initialized on start.
     private void Start()
     {
         timeRemaining = timeLimit;
@@ -31,6 +35,8 @@ public class GameManager : MonoBehaviour
             gameOver.gameObject.SetActive(false);
     }
 
+    //Every update, the code checks the timer to see if it has reached 0.
+    //If it has reached 0, the EndGame() function is triggered.
     private void Update()
     {
         if (!IsGameActive)
@@ -47,6 +53,7 @@ public class GameManager : MonoBehaviour
         UpdateUI();
     }
 
+    //If the game is not active, this code starts it, along with setting IsGameActive to true.
     public void StartGame()
     {
         if (IsGameActive)
@@ -55,11 +62,11 @@ public class GameManager : MonoBehaviour
         timeRemaining = timeLimit;
         IsGameActive = true;
         score = 0;
-        Debug.Log("Game Started!");
-
         UpdateUI();
     }
 
+    //Depending on the donut's tag, a different number of points will be awarded.
+    //This switch case is used for the text that appears to tell you how many points you got.
     public int GetPoints(string donutTag)
     {
         switch (donutTag)
@@ -78,6 +85,7 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    //This switch case is used for the actual score value which shows up in the UI and when the game ends.
     public void AddPoint(string donutTag)
     {
         if (!IsGameActive)
@@ -99,10 +107,9 @@ public class GameManager : MonoBehaviour
         }
 
         UpdateUI();
-
-        Debug.Log("Current Score: " + score);
     }
 
+    //IsGameActive is set to false, and the GameOverPanel is shown.
     private void EndGame()
     {
         IsGameActive = false;
@@ -118,6 +125,7 @@ public class GameManager : MonoBehaviour
         UpdateUI();
     }
 
+    //This sets up the formatting for the time and score UI.
     private void UpdateUI()
     {
         if (timerText != null)

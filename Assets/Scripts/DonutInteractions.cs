@@ -3,6 +3,9 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+//Script writing assisted by ChatGPT.
+//ChatGPT was asked to refine certain aspects of the script,
+//this was mainly done for animating and UI adjustments.
 public class DonutInteraction : MonoBehaviour
 {
     [SerializeField] private Camera arCamera;
@@ -19,6 +22,9 @@ public class DonutInteraction : MonoBehaviour
 
     private int donutsStacked = 0;
 
+    //Every update, inputs are checked.
+    //On mobile, this is done by tapping the screen.
+    //For testing purposes, the mouse can also be used to click.
     private void Update()
     {
         if (gameManager == null || !gameManager.IsGameActive)
@@ -36,6 +42,8 @@ public class DonutInteraction : MonoBehaviour
         }
     }
 
+    //When the player taps on a donut, a ray is cast.
+    //If it detects a collision with a donut (tagged with one of the three tags below), StackDonut() is triggered.
     private void HandleDonutSelection(Vector2 screenPosition)
     {
         if (arCamera == null || prefabCreator == null)
@@ -62,6 +70,7 @@ public class DonutInteraction : MonoBehaviour
         }
     }
 
+    //Interpolation is used to animate the donut stacking.
     private IEnumerator AnimateDonut(Transform donut, Vector3 startPosition, Vector3 targetPosition)
     {
         float elapsedTime = 0f;
@@ -80,12 +89,11 @@ public class DonutInteraction : MonoBehaviour
         donut.localPosition = targetPosition;
     }
 
+    //When a donut is clicked, its tag will determine the number of points received.
+    //PointsEarned (TextMesh) is changed to reflect this.
     private IEnumerator ShowFloatingScore(GameObject donut, int points)
     {
-        GameObject scoreObject = Instantiate(
-            floatingScorePrefab,
-            canvasRect
-        );
+        GameObject scoreObject = Instantiate(floatingScorePrefab, canvasRect);
 
         RectTransform scoreRect = scoreObject.GetComponent<RectTransform>();
 
@@ -94,17 +102,10 @@ public class DonutInteraction : MonoBehaviour
 
         scoreText.text = "+" + points;
 
-        Vector2 screenPosition = RectTransformUtility.WorldToScreenPoint(
-            arCamera,
-            donut.transform.position
-        );
+        //The location of the clicked donut is used to determine where this text shows up on the screen.
+        Vector2 screenPosition = RectTransformUtility.WorldToScreenPoint(arCamera, donut.transform.position);
 
-        RectTransformUtility.ScreenPointToLocalPointInRectangle(
-            canvasRect,
-            screenPosition,
-            null,
-            out Vector2 localPosition
-        );
+        RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRect, screenPosition, null, out Vector2 localPosition);
 
         scoreRect.anchoredPosition = localPosition;
 
@@ -113,17 +114,14 @@ public class DonutInteraction : MonoBehaviour
 
         float elapsedTime = 0f;
 
+        //PointsEarned fades out a few moments later.
         while (elapsedTime < fadeDuration)
         {
             elapsedTime += Time.deltaTime;
 
             float t = elapsedTime / fadeDuration;
 
-            scoreRect.anchoredPosition = Vector2.Lerp(
-                startPosition,
-                targetPosition,
-                t
-            );
+            scoreRect.anchoredPosition = Vector2.Lerp(startPosition, targetPosition, t);
 
             canvasGroup.alpha = 1f - t;
 
@@ -133,6 +131,7 @@ public class DonutInteraction : MonoBehaviour
         Destroy(scoreObject);
     }
 
+    //StackDonut is triggered when a donut is tapped.
     private void StackDonut(GameObject donut)
     {
         if (!gameManager.IsGameActive)
@@ -148,18 +147,23 @@ public class DonutInteraction : MonoBehaviour
         Vector3 startPosition = stackedDonut.transform.localPosition;
         Vector3 targetPosition = new Vector3(0, donutsStacked * stackHeight + 0.1f, 0);
 
-        //stackedDonut.transform.localPosition = new Vector3(0, donutsStacked * stackHeight + 0.1f, 0);
+        //When a donut neds to be stacked, its rotation is reset and it is given a new targetPosition.
+        //targetPosition is determined by the position of the last donut that was added to the stack.
+        //Interpolation is used to animate the donut stacking atop the previous one.
         stackedDonut.transform.localRotation = Quaternion.identity;
         stackedDonut.tag = "Untagged";
         StartCoroutine(AnimateDonut(stackedDonut.transform, startPosition, targetPosition));
         prefabCreator.RemoveDonut(donut);
 
+        //A sound is also triggered whenever a donut is tapped/stacked.
         if (audioSource != null && stackSound != null)
         {
             audioSource.PlayOneShot(stackSound);
         }
 
         donutsStacked++;
+        //The score value is updated depending on the value associated with each donut's tag (refer to GameManager).
+        //PointsEarned is also triggered here.
         int points = GameManager.Instance.GetPoints(donutTag);
         GameManager.Instance.AddPoint(donutTag);
         StartCoroutine(ShowFloatingScore(donut, points));
